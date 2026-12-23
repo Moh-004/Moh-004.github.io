@@ -65,6 +65,19 @@ h2{font-size:26px;margin:0 0 26px}
   <h2>Things I've built</h2>
 
   <div class="card">
+    <h3>LogHound</h3>
+    <p class="sub">Log detection engine with Sigma-style rules · Python</p>
+    <div class="stack"><span>Python</span><span>detection engineering</span><span>MITRE ATT&CK</span><span>YAML</span><span>pytest</span></div>
+    <p>A small detection engine: you write rules in YAML (Sigma-style), point it at a log file, and it reports which rules fired, mapped to MITRE ATT&CK — essentially a miniature of how a SIEM decides something is suspicious.</p>
+    <ul>
+      <li>Hand-written rule engine with field matching and a safe boolean condition parser (no <code>eval</code>)</li>
+      <li>Sliding-window thresholds to catch brute-force and other "N times in a row" patterns</li>
+      <li>Ships with rules for SSH brute-force, encoded PowerShell, new admin accounts and more; 35 tests</li>
+    </ul>
+    <a class="repo" href="https://github.com/Moh-004/LogHound" target="_blank" rel="noopener">→ github.com/Moh-004/LogHound</a>
+  </div>
+
+  <div class="card">
     <h3>PhishScan</h3>
     <p class="sub">Command-line phishing email analyser · Python</p>
     <div class="stack"><span>Python</span><span>email security</span><span>SPF/DKIM/DMARC</span><span>pytest</span><span>GitHub Actions</span></div>
