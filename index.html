@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Moh-004 · Cybersecurity Portfolio</title>
-<meta name="claude:search" content="A personal portfolio page for a second-year UK cybersecurity student. It introduces them, lists four security coding projects (a phishing email analyser, a Discord bot, a log detection engine and a network scan detector) with links to GitHub, has an interactive terminal that streams each tool's real sample output, and summarises their skills and contact details. A simple dark developer-style portfolio or CV website.">
+<meta name="description" content="Mohamed Abdi — cybersecurity student at Aston University. Security projects including a honeypot, a log detection engine, a network scan detector, a phishing email analyser and a Discord bot.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
@@ -63,6 +63,19 @@ h2{font-size:26px;margin:0 0 26px}
 <div class="wrap">
   <div class="h2">// projects</div>
   <h2>Things I've built</h2>
+
+  <div class="card">
+    <h3>HoneyTrap</h3>
+    <p class="sub">Honeypot that records who probes it · Python</p>
+    <div class="stack"><span>Python</span><span>sockets</span><span>concurrency</span><span>honeypot</span><span>threat intel</span></div>
+    <p>A honeypot that fakes an SSH server and a web admin panel, logs every connection and credential an attacker tries, and summarises the activity — the data source that feeds my detection tools.</p>
+    <ul>
+      <li>Threaded TCP/HTTP listeners that capture credential-guessing and path-scanning</li>
+      <li>Treats all input as hostile: socket timeouts, read caps and sanitised logging, and it never executes anything</li>
+      <li>Emits JSON logs that LogHound and NetWatch read directly; 14 tests including real socket integration tests</li>
+    </ul>
+    <a class="repo" href="https://github.com/Moh-004/HoneyTrap" target="_blank" rel="noopener">→ github.com/Moh-004/HoneyTrap</a>
+  </div>
 
   <div class="card">
     <h3>NetWatch</h3>
@@ -193,7 +206,25 @@ h2{font-size:26px;margin:0 0 26px}
        12 connections, 60s apart, jitter 0.03 (0 = regular).
   [MED ] Vertical port scan: 10.0.0.66 -> 25 ports on 10.0.0.5
        25 distinct in a 60s window.
-================================================================`
+================================================================`,
+    "HoneyTrap": `$ honeytrap analyze honeytrap.log
+
+============================================================
+  HoneyTrap activity summary
+============================================================
+  14 event(s)   services: http=11, tcp=3
+------------------------------------------------------------
+  Most-tried usernames:
+          4  admin
+          2  root
+  Most-tried passwords:
+          2  admin
+          2  password
+  Most-requested paths:
+          7  /login
+          1  /.env
+          1  /wp-login.php
+============================================================`
   };
 
   const tabs = document.getElementById("termTabs");
