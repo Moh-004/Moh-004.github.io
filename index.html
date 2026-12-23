@@ -65,6 +65,19 @@ h2{font-size:26px;margin:0 0 26px}
   <h2>Things I've built</h2>
 
   <div class="card">
+    <h3>NetWatch</h3>
+    <p class="sub">Network scan &amp; beacon detector · Python</p>
+    <div class="stack"><span>Python</span><span>network security</span><span>anomaly detection</span><span>statistics</span><span>pytest</span></div>
+    <p>Reads connection logs and flags port scans and C2-style beaconing — the regular, timed callbacks malware makes to its command server — from traffic metadata alone, no packet contents needed.</p>
+    <ul>
+      <li>Detects vertical and horizontal port scans using a sliding time window</li>
+      <li>Finds beaconing by measuring how regular a channel's connection timing is, so bursty normal traffic isn't flagged</li>
+      <li>Pairs with LogHound (host logs vs network); 20 tests</li>
+    </ul>
+    <a class="repo" href="https://github.com/Moh-004/NetWatch" target="_blank" rel="noopener">→ github.com/Moh-004/NetWatch</a>
+  </div>
+
+  <div class="card">
     <h3>LogHound</h3>
     <p class="sub">Log detection engine with Sigma-style rules · Python</p>
     <div class="stack"><span>Python</span><span>detection engineering</span><span>MITRE ATT&CK</span><span>YAML</span><span>pytest</span></div>
