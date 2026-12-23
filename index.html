@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moh-004 · Cybersecurity Portfolio</title>
+<meta name="claude:search" content="A personal portfolio page for a second-year UK cybersecurity student. It introduces them, lists their security coding projects (a Discord bot and a phishing email analyser) with links to GitHub, and summarises their skills and contact details. A simple dark developer-style portfolio or CV website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#0b0f14; --panel:#121823; --panel2:#0e141d; --border:#223042;
+  --text:#e6edf3; --muted:#8b98a9; --accent:#4ade80; --accent2:#38bdf8; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.note{background:#1c1406;border:1px solid #6b4e12;color:#f4d58d;font-size:13px;padding:10px 14px;border-radius:8px;margin:14px auto;max-width:860px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="hero">
+<style>
+#hero{padding:70px 0 40px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#0e141d,transparent)}
+#hero .tag{font-family:var(--mono);color:var(--accent);font-size:14px;letter-spacing:.5px}
+#hero h1{font-size:40px;margin:8px 0 6px;line-height:1.1}
+#hero .role{color:var(--muted);font-size:18px;margin:0 0 18px}
+#hero p{color:var(--muted);max-width:620px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.links a{display:inline-block;border:1px solid var(--border);background:var(--panel);padding:8px 16px;border-radius:8px;color:var(--text);font-size:14px}
+.links a:hover{border-color:var(--accent);text-decoration:none}
+</style>
+<div class="wrap">
+  <div class="tag">$ whoami</div>
+  <h1>Mohamed Abdi</h1>
+  <p class="role">Cybersecurity student · 2nd year · Aston University, UK</p>
+  <p>Second-year cybersecurity student interested in both offensive and defensive security. I learn by building things and trying to break them — currently focused on secure coding, detection and understanding how attacks actually work.</p>
+  <div class="links">
+    <a href="https://github.com/Moh-004" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="mailto:moh.abdi173@gmail.com">Email</a>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<style>
+#projects{padding:48px 0}
+.h2{font-family:var(--mono);color:var(--accent);font-size:14px;margin-bottom:6px}
+h2{font-size:26px;margin:0 0 26px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:20px}
+.card h3{margin:0 0 4px;font-size:20px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card p{margin:0 0 14px}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stack span{font-family:var(--mono);font-size:12px;color:var(--accent2);background:var(--panel2);border:1px solid var(--border);padding:3px 9px;border-radius:999px}
+.card ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:14.5px}
+.card ul li{margin-bottom:5px}
+.card a.repo{font-family:var(--mono);font-size:14px}
+</style>
+<div class="wrap">
+  <div class="h2">// projects</div>
+  <h2>Things I've built</h2>
+
+  <div class="card">
+    <h3>PhishScan</h3>
+    <p class="sub">Command-line phishing email analyser · Python</p>
+    <div class="stack"><span>Python</span><span>email security</span><span>SPF/DKIM/DMARC</span><span>pytest</span><span>GitHub Actions</span></div>
+    <p>A tool that takes a saved <code>.eml</code> email and flags phishing indicators, giving a risk score and a breakdown of what it found — the kind of first-pass triage a SOC analyst does on reported emails.</p>
+    <ul>
+      <li>Checks sender authentication and spots mismatched reply-to, display-name impersonation and lookalike (punycode) domains</li>
+      <li>Catches links whose text doesn't match their real destination, and risky attachments by type and hash</li>
+      <li>Handles hostile input safely: never opens or runs anything, and defangs URLs in its output</li>
+    </ul>
+    <a class="repo" href="https://github.com/Moh-004/PhishScan" target="_blank" rel="noopener">→ github.com/Moh-004/PhishScan</a>
+  </div>
+
+  <div class="card">
+    <h3>QueueSystem</h3>
+    <p class="sub">Discord matchmaking bot, built security-first · Python</p>
+    <div class="stack"><span>Python</span><span>discord.py</span><span>SQLite</span><span>async</span><span>CI/CD</span></div>
+    <p>A matchmaking queue bot for game servers that balances teams by rating and settles results by a majority vote of the players — designed so players can't easily cheat it, which is the usual weakness in bots like this.</p>
+    <ul>
+      <li>Majority-vote results stop any single player reporting a fake win</li>
+      <li>Rate limiting, anti queue-dodging and an audit log of admin actions</li>
+      <li>Tested against a race condition where players join the last slot simultaneously</li>
+    </ul>
+    <a class="repo" href="https://github.com/Moh-004/QueueSystem" target="_blank" rel="noopener">→ github.com/Moh-004/QueueSystem</a>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<style>
+#skills{padding:10px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.col{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.col h4{margin:0 0 10px;font-size:15px;font-family:var(--mono);color:var(--accent)}
+.col ul{margin:0;padding-left:16px;color:var(--muted);font-size:14.5px}
+.col ul li{margin-bottom:5px}
+</style>
+<div class="wrap">
+  <div class="h2">// skills</div>
+  <h2>What I work with</h2>
+  <div class="grid">
+    <div class="col"><h4>Languages & tools</h4><ul><li>Python</li><li>Git & GitHub</li><li>Bash / Linux</li><li>SQLite</li></ul></div>
+    <div class="col"><h4>Security</h4><ul><li>Secure coding practices</li><li>Email authentication (SPF/DKIM/DMARC)</li><li>Static analysis (Bandit, CodeQL)</li><li>Threat modelling</li></ul></div>
+    <div class="col"><h4>Engineering</h4><ul><li>Automated testing (pytest)</li><li>CI/CD (GitHub Actions)</li><li>Dependency scanning</li><li>Writing clean, documented code</li></ul></div>
+    <div class="col"><h4>Learning next</h4><ul><li>Blue-team / SOC tooling</li><li>Cloud security (AWS)</li><li>Networking fundamentals</li><li>Home lab / detection engineering</li></ul></div>
+  </div>
+</div>
+</section>
+
+<footer>
+<style>
+footer{border-top:1px solid var(--border);padding:28px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--muted)}
+</style>
+<div class="wrap">
+  <span>© 2026 Mohamed Abdi</span>
+  <span><a href="https://github.com/Moh-004" target="_blank" rel="noopener">github.com/Moh-004</a></span>
+</div>
+</footer>
+
+</body>
+</html>
