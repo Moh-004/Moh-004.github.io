@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Moh-004 · Cybersecurity Portfolio</title>
-<meta name="claude:search" content="A personal portfolio page for a second-year UK cybersecurity student. It introduces them, lists their security coding projects (a Discord bot and a phishing email analyser) with links to GitHub, and summarises their skills and contact details. A simple dark developer-style portfolio or CV website.">
+<meta name="claude:search" content="A personal portfolio page for a second-year UK cybersecurity student. It introduces them, lists four security coding projects (a phishing email analyser, a Discord bot, a log detection engine and a network scan detector) with links to GitHub, has an interactive terminal that streams each tool's real sample output, and summarises their skills and contact details. A simple dark developer-style portfolio or CV website.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
@@ -116,6 +116,141 @@ h2{font-size:26px;margin:0 0 26px}
     <a class="repo" href="https://github.com/Moh-004/QueueSystem" target="_blank" rel="noopener">→ github.com/Moh-004/QueueSystem</a>
   </div>
 </div>
+</section>
+
+<section id="demo">
+<style>
+#demo{padding:10px 0 40px}
+.term{background:#05080c;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0c131c;border-bottom:1px solid var(--border)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+.term-title{margin-left:8px;color:var(--muted);font-size:12px;font-family:var(--mono)}
+.term-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}
+.term-tabs button{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--border);padding:5px 12px;border-radius:7px 7px 0 0;cursor:pointer}
+.term-tabs button.active{color:var(--accent);border-bottom-color:#05080c;background:#05080c}
+.term-body{font-family:var(--mono);font-size:12.5px;line-height:1.5;padding:14px 16px;min-height:300px;white-space:pre-wrap;overflow-x:auto}
+.term-body .cmd{color:#e6edf3}
+.term-body .cmd::before{content:"";}
+.term-body .sev-high{color:#ff6b6b}
+.term-body .sev-med{color:#ffcf6b}
+.term-body .accent{color:var(--accent)}
+.term-body .dim{color:var(--muted)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+<div class="wrap">
+  <div class="h2">// live demo</div>
+  <h2>See them run</h2>
+  <p style="color:var(--muted);margin-top:-10px">Real output from each tool, run against its sample data. Pick one:</p>
+  <div class="term">
+    <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">~/security — bash</span></div>
+    <div class="term-tabs" id="termTabs"></div>
+    <div class="term-body" id="termBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const demos = {
+    "PhishScan": `$ phishscan samples/phishing_paypal.eml
+
+============================================================
+  PhishScan report
+============================================================
+  From:     PayPal Service <service@paypal.com>  <billing@paypa1-secure.com>
+  Subject:  Urgent: your account has unusual activity...
+  Links:    1   Attachments: 1
+------------------------------------------------------------
+  VERDICT:  High risk   (risk score 62)
+------------------------------------------------------------
+  [!!] HIGH: DMARC failed
+  [!!] HIGH: Display name impersonates another address
+  [!!] HIGH: Link text doesn't match its destination
+  [!!] HIGH: Executable attachment: Invoice_2026.pdf.exe
+  [!]  MEDIUM: Reply-To points to a different domain
+============================================================`,
+    "LogHound": `$ loghound run --rules rules/ --logs samples/auth.log --format auth
+
+================================================================
+  LogHound detection report
+================================================================
+  2 alert(s) from 5 rule(s) over 15 event(s)
+----------------------------------------------------------------
+  [HIGH] SSH brute-force login attempts  (ssh-bruteforce)
+  ATT&CK T1110 Brute Force
+       2026-12-23 11:05:14Z - 5 event(s)
+  [MED ] Successful SSH login as root  (ssh-login-root)
+  ATT&CK T1078.003 Valid Accounts
+================================================================`,
+    "NetWatch": `$ netwatch samples/conns.csv
+
+================================================================
+  NetWatch report
+================================================================
+  2 finding(s) over 52 connection(s)
+----------------------------------------------------------------
+  [HIGH] Beaconing: 10.0.0.80 -> 203.0.113.10:443 every ~60s
+       12 connections, 60s apart, jitter 0.03 (0 = regular).
+  [MED ] Vertical port scan: 10.0.0.66 -> 25 ports on 10.0.0.5
+       25 distinct in a 60s window.
+================================================================`
+  };
+
+  const tabs = document.getElementById("termTabs");
+  const body = document.getElementById("termBody");
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let timer = null;
+
+  function classify(line){
+    if(/^\$ /.test(line)) return "cmd";
+    if(/\[!!\]|\[HIGH\]|High risk/.test(line)) return "sev-high";
+    if(/\[!\]|\[MED|MEDIUM/.test(line)) return "sev-med";
+    if(/VERDICT|ATT&CK|alert\(s\)|finding\(s\)/.test(line)) return "accent";
+    if(/^[=\-]+$/.test(line.trim())) return "dim";
+    return "";
+  }
+
+  function render(key){
+    if(timer){clearInterval(timer);timer=null;}
+    body.innerHTML = "";
+    const lines = demos[key].split("\n");
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+
+    function addLine(i){
+      const div = document.createElement("div");
+      const cls = classify(lines[i]);
+      if(cls) div.className = cls;
+      div.textContent = lines[i] || "\u00a0";
+      body.appendChild(div);
+    }
+
+    if(reduce){
+      lines.forEach((_,i)=>addLine(i));
+      body.appendChild(cursor);
+      return;
+    }
+    let i = 0;
+    timer = setInterval(()=>{
+      if(i >= lines.length){clearInterval(timer);timer=null;body.appendChild(cursor);return;}
+      addLine(i++);
+    }, 90);
+  }
+
+  Object.keys(demos).forEach((key,idx)=>{
+    const b = document.createElement("button");
+    b.textContent = key;
+    if(idx===0) b.classList.add("active");
+    b.onclick = ()=>{
+      tabs.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      render(key);
+    };
+    tabs.appendChild(b);
+  });
+  render(Object.keys(demos)[0]);
+})();
+</script>
 </section>
 
 <section id="skills">
